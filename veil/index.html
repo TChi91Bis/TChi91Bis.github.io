@@ -1,46 +1,343 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-brand="veil">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Veil — On-Device Photo Privacy Redactor</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: #171716;
-      color: #f3f2ed;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      padding: 24px;
-    }
-    .card {
-      max-width: 520px;
-      background: #21211f;
-      border: 1px solid #33332f;
-      border-radius: 16px;
-      padding: 32px;
-      text-align: center;
-    }
-    h1 { margin: 0 0 10px; font-size: 28px; }
-    p { color: #b5b3a8; line-height: 1.6; margin: 0 0 24px; }
-    a.btn {
-      display: inline-block;
-      background: #ff7345;
-      color: #171716;
-      font-weight: 700;
-      padding: 12px 20px;
-      border-radius: 10px;
-      text-decoration: none;
-    }
-  </style>
+  <title>Veil — On-Device Photo Privacy Redactor for Android</title>
+  <meta name="description" content="Blur faces, redact sensitive text in screenshots and receipts, and strip hidden GPS/EXIF metadata — 100% on your Android device with zero gallery permissions." />
+  <link rel="canonical" href="https://tchi91bis.github.io/veil/" />
+  <link rel="icon" href="../assets/apps/veil/icon.png" type="image/png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Veil — On-Device Photo Privacy Redactor for Android" />
+  <meta property="og:description" content="Blur faces, hide private info &amp; strip GPS/EXIF metadata — 100% on your device. Even in Airplane Mode." />
+  <meta property="og:url" content="https://tchi91bis.github.io/veil/" />
+  <meta property="og:image" content="https://tchi91bis.github.io/assets/apps/veil/feature.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>try{if(localStorage.getItem('tchi91bis-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(_){}</script>
+  <link rel="stylesheet" href="../assets/css/site.css" />
 </head>
 <body>
-  <div class="card">
-    <h1>Veil</h1>
-    <p>Private photo redaction, 100% on-device. Blur faces, hide sensitive text, and strip EXIF/GPS metadata before sharing.</p>
-    <a class="btn" href="./privacy-policy.html">Read Privacy Policy</a>
-  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="../">
+        <span class="brand-logo" aria-hidden="true">F</span>
+        <span>Fethi</span>
+        <span class="brand-sub">Veil</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Veil navigation">
+        <a href="../">&larr; Portfolio</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./privacy-policy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Portfolio</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Veil</span>
+      </nav>
+
+      <!-- App Hero -->
+      <section class="app-hero">
+        <div>
+          <div style="margin-bottom: 1rem;">
+            <span class="pill pill--warn" data-app-status="veil">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-status-text>Coming Soon · Android</span>
+            </span>
+          </div>
+
+          <div class="app-hero-head">
+            <img class="app-icon app-icon--lg" src="../assets/apps/veil/icon.webp" alt="Veil app icon" width="82" height="82" />
+            <div>
+              <h1 class="app-hero-title">Veil</h1>
+              <p class="app-hero-subtitle">Blur Faces &amp; Redact Private Info</p>
+            </div>
+          </div>
+
+          <p class="app-hero-desc">
+            Protect your privacy before you share a photo or screenshot. Veil detects faces and sensitive text directly on your phone, masks them with 5 real-time GPU shaders, and strips hidden GPS and EXIF metadata on every export — without ever uploading your photos or asking for gallery permissions.
+          </p>
+
+          <div class="hero-actions" style="margin-bottom: 0;">
+            <a class="btn btn--primary" data-store-cta="veil" href="mailto:fethi.dechaicha@gmail.com?subject=Closed%20Testing%20Request%20%E2%80%94%20Veil%20for%20Android">
+              <span data-cta-text>Join Closed Testing</span>
+            </a>
+            <a class="btn btn--secondary" href="./privacy-policy.html">Privacy Policy</a>
+            <a class="btn btn--ghost" href="./terms.html">Terms of Service</a>
+          </div>
+        </div>
+
+        <div class="app-hero-banner">
+          <img src="../assets/apps/veil/feature.webp" alt="Veil — Private photo redaction, completely on-device" width="1024" height="500" loading="eager" />
+        </div>
+      </section>
+
+      <!-- Trust Strip -->
+      <div class="trust-strip" aria-label="Core privacy guarantees">
+        <div class="trust-item">
+          <span class="trust-item-kicker">Zero Cloud</span>
+          <h2 class="trust-item-title">100% On-Device</h2>
+          <p class="trust-item-desc">Runs completely locally — works in Airplane Mode.</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-item-kicker">Permissions</span>
+          <h2 class="trust-item-title">Zero Gallery Access</h2>
+          <p class="trust-item-desc">Uses Android's Photo Picker &amp; Share Sheet only.</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-item-kicker">Clean Export</span>
+          <h2 class="trust-item-title">GPS &amp; EXIF Stripped</h2>
+          <p class="trust-item-desc">Pixel-only JPEG/PNG export verified before saving.</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-item-kicker">Localized</span>
+          <h2 class="trust-item-title">4 Languages</h2>
+          <p class="trust-item-desc">English, French, Spanish, and Arabic (RTL).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screenshots Gallery -->
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Preview</span>
+            <h2 class="section-title">Screenshots</h2>
+            <p class="section-desc">Captured on real Android hardware. Click any screenshot to inspect it full-size.</p>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="../assets/apps/veil/screenshots/01-smart-auto-detect.webp" data-lightbox-alt="Veil smart auto-detect blurring faces and sensitive text" data-lightbox-caption="Smart Auto-Detect — Faces &amp; Sensitive Text">
+              <img src="../assets/apps/veil/screenshots/01-smart-auto-detect.webp" alt="Veil smart auto-detect blurring faces and sensitive text" width="720" height="1280" loading="lazy" />
+              <figcaption class="shot-caption"><span>Smart Auto-Detect</span><span>01</span></figcaption>
+            </button>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="../assets/apps/veil/screenshots/02-gpu-shaders-mosaic.webp" data-lightbox-alt="Veil real-time GPU shaders including Triangle Mosaic and Frosted Glass" data-lightbox-caption="5 Real-Time GPU Redaction Shaders">
+              <img src="../assets/apps/veil/screenshots/02-gpu-shaders-mosaic.webp" alt="Veil real-time GPU shaders including Triangle Mosaic and Frosted Glass" width="720" height="1280" loading="lazy" />
+              <figcaption class="shot-caption"><span>5 GPU Shaders</span><span>02</span></figcaption>
+            </button>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="../assets/apps/veil/screenshots/03-zero-exif-export.webp" data-lightbox-alt="Veil export sheet confirming GPS and EXIF metadata stripped" data-lightbox-caption="Verified Zero-EXIF &amp; GPS Export">
+              <img src="../assets/apps/veil/screenshots/03-zero-exif-export.webp" alt="Veil export sheet confirming GPS and EXIF metadata stripped" width="720" height="1280" loading="lazy" />
+              <figcaption class="shot-caption"><span>Zero EXIF Export</span><span>03</span></figcaption>
+            </button>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="../assets/apps/veil/screenshots/04-non-destructive-layers.webp" data-lightbox-alt="Veil non-destructive redaction layers manager" data-lightbox-caption="Non-Destructive Layers with Undo &amp; Redo">
+              <img src="../assets/apps/veil/screenshots/04-non-destructive-layers.webp" alt="Veil non-destructive redaction layers manager" width="720" height="1280" loading="lazy" />
+              <figcaption class="shot-caption"><span>Non-Destructive Layers</span><span>04</span></figcaption>
+            </button>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="../assets/apps/veil/screenshots/05-pixelate-precision.webp" data-lightbox-alt="Veil precision brush, shape tools, and 2x magnifier loupe" data-lightbox-caption="Precision Brush, Shapes &amp; 2× Loupe">
+              <img src="../assets/apps/veil/screenshots/05-pixelate-precision.webp" alt="Veil precision brush, shape tools, and 2x magnifier loupe" width="720" height="1280" loading="lazy" />
+              <figcaption class="shot-caption"><span>Precision Tools &amp; Loupe</span><span>05</span></figcaption>
+            </button>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="../assets/apps/veil/screenshots/06-private-home.webp" data-lightbox-alt="Veil private home screen with zero storage permissions" data-lightbox-caption="Private Home &amp; Instant Share-Sheet Intake">
+              <img src="../assets/apps/veil/screenshots/06-private-home.webp" alt="Veil private home screen with zero storage permissions" width="720" height="1280" loading="lazy" />
+              <figcaption class="shot-caption"><span>Private Home</span><span>06</span></figcaption>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Capabilities</span>
+            <h2 class="section-title">Why Veil?</h2>
+            <p class="section-desc">Built from the ground up so your private images stay yours from intake to export.</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <h3>Smart One-Tap Auto-Detect</h3>
+            <p>Bundled on-device ML Kit models automatically locate faces in group shots and sensitive text in chats or receipts — emails, phones, cards, IBANs, OTP codes, and addresses.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            </div>
+            <h3>5 Crisp GPU Shaders</h3>
+            <p>Choose from Gaussian Blur, Pixelate, and Solid for free, plus Triangle Mosaic and Frosted Glass with live try-before-you-buy preview directly on the canvas.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            </div>
+            <h3>Brush, Shapes &amp; 2× Loupe</h3>
+            <p>Manually mask license plates, badges, or background details with an adjustable brush, rectangle/oval shapes, a floating 2× magnifier loupe, Hold-to-Compare, and full non-destructive layers.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <h3>Verified EXIF &amp; GPS Stripping</h3>
+            <p>Every saved or shared JPEG and PNG is re-encoded pixel-only and audited locally to confirm GPS coordinates, camera make/model, XMP, IPTC, and text chunks are gone.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <h3>Zero Storage Permissions</h3>
+            <p>Never asks for gallery-wide read access. Pick one image at a time through Android's Photo Picker or share straight into Veil from Gallery, WhatsApp, or Chrome.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </div>
+            <h3>High-Res &amp; Transparent PNG</h3>
+            <p>Exports crisp high-resolution photos up to 4K long side and preserves real alpha transparency on PNGs cleanly — with immediate private cache cleanup and cloud backup disabled.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Pricing</span>
+            <h2 class="section-title">Simple, Respectful Pricing — No Subscriptions</h2>
+            <p class="section-desc">Core privacy redaction is free with zero watermarks. Upgrade once for Pro shaders and zero ads forever.</p>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-head">
+              <h3>Veil Free</h3>
+              <span class="pill">Free</span>
+            </div>
+            <p class="pricing-sub">Everything you need for private photo redaction — unlimited photos, zero watermarks.</p>
+            <ul class="check-list">
+              <li><strong>Unlimited photos</strong> with 100% on-device processing</li>
+              <li><strong>Smart Face &amp; Sensitive Text</strong> one-tap auto-detection</li>
+              <li><strong>Gaussian Blur, Pixelate &amp; Solid</strong> GPU redaction shaders</li>
+              <li><strong>High-res EXIF &amp; GPS-stripped</strong> JPEG/PNG export</li>
+              <li>Supported by lightweight non-personalized ads outside the editor</li>
+            </ul>
+          </div>
+
+          <div class="pricing-card pricing-card--featured">
+            <div class="pricing-head">
+              <h3>Veil Pro</h3>
+              <span class="pill pill--accent">One-Time Lifetime</span>
+            </div>
+            <p class="pricing-sub">Pay once via Google Play Billing (<code>veil_pro_lifetime</code>) — no recurring fees ever.</p>
+            <ul class="check-list">
+              <li><strong>Everything in Veil Free</strong>, unlocked permanently</li>
+              <li>Unlocks <strong>Triangle Mosaic</strong> &amp; <strong>Frosted Glass</strong> GPU shaders</li>
+              <li><strong>Zero ads permanently</strong> — AdMob SDK is shut down and never initialized</li>
+              <li><strong>Offline entitlement</strong> with restore anytime on reinstalls</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Info & Legal -->
+    <section class="section" id="legal">
+      <div class="container">
+        <div class="panel">
+          <span class="section-kicker">App Info &amp; Legal</span>
+          <h2 class="section-title" style="margin-bottom: 1.25rem;">Details, Policies &amp; Support</h2>
+
+          <dl class="meta-grid">
+            <div class="meta-cell">
+              <dt>Package ID</dt>
+              <dd><code>com.veilprivacy.veil_app</code></dd>
+            </div>
+            <div class="meta-cell">
+              <dt>Platform</dt>
+              <dd>Android (v1.0.0)</dd>
+            </div>
+            <div class="meta-cell">
+              <dt>App Languages</dt>
+              <dd>EN · FR · ES · AR</dd>
+            </div>
+            <div class="meta-cell">
+              <dt>Support Email</dt>
+              <dd><a href="mailto:fethi.dechaicha@gmail.com">fethi.dechaicha@gmail.com</a></dd>
+            </div>
+          </dl>
+
+          <div class="hero-actions" style="margin-bottom: 0;">
+            <a class="btn btn--primary" href="./privacy-policy.html">Read Privacy Policy</a>
+            <a class="btn btn--secondary" href="./terms.html">Read Terms of Service</a>
+            <a class="btn btn--ghost" href="../">Back to Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Veil &mdash; On-Device Photo Privacy Redactor by Fethi</div>
+      <div class="footer-links">
+        <a href="../">Portfolio</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="mailto:fethi.dechaicha@gmail.com">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/apps-config.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
 </body>
 </html>

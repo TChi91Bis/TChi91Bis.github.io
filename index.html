@@ -1,51 +1,358 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-brand="studio">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oh My Blocks! — 8×8 Block Placement Puzzle</title>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      margin: 0;
-      padding: 2.5rem 1.25rem;
-      line-height: 1.6;
-    }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 2rem;
-    }
-    h1 { margin-top: 0; color: #38bdf8; }
-    a { color: #38bdf8; }
-    .badge {
-      display: inline-block;
-      background: #0284c7;
-      color: #ffffff;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fethi — Indie Mobile Apps &amp; Games</title>
+  <meta name="description" content="Official portfolio and legal hub for Android apps and games crafted by Fethi — including Veil (on-device photo redactor) and Oh My Blocks! (8×8 block puzzle)." />
+  <link rel="canonical" href="https://tchi91bis.github.io/" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fethi — Indie Mobile Apps &amp; Games" />
+  <meta property="og:description" content="Privacy-first Android utilities and polished offline-first mobile games crafted by Fethi." />
+  <meta property="og:url" content="https://tchi91bis.github.io/" />
+  <meta property="og:image" content="https://tchi91bis.github.io/assets/apps/veil/feature.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>try{if(localStorage.getItem('tchi91bis-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(_){}</script>
+  <link rel="stylesheet" href="./assets/css/site.css" />
 </head>
 <body>
-  <main>
-    <span class="badge">Android Puzzle Game</span>
-    <h1>Oh My Blocks!</h1>
-    <p><strong>Oh My Blocks!</strong> is a crisp, strategic 8×8 block-placement puzzle game featuring Classic adaptive runs, deterministic UTC Daily Challenges, smart lookahead hints, bounded undos, visual themes, and local Top 10 records.</p>
-    <h2>Links &amp; Support</h2>
-    <ul>
-      <li><a href="./privacy-policy.html">Privacy Policy</a></li>
-      <li><a href="./terms.html">Terms of Service</a></li>
-      <li><a href="https://github.com/TChi91Bis/block_out">Source Repository on GitHub</a></li>
-      <li>Support Contact: <a href="mailto:fethi.dechaicha@gmail.com">fethi.dechaicha@gmail.com</a></li>
-    </ul>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="./">
+        <span class="brand-logo" aria-hidden="true">F</span>
+        <span>Fethi</span>
+        <span class="brand-sub">Apps &amp; Games</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#apps">Apps &amp; Games</a>
+        <a href="#legal">Legal</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="pill pill--accent">
+            <span class="status-dot" aria-hidden="true"></span>
+            Independent Android Developer
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          Focused mobile <span class="text-gradient">apps &amp; games</span> built with care.
+        </h1>
+
+        <p class="hero-lead">
+          Hi, I'm <strong>Fethi</strong>. I design and build offline-first Android utilities and crisp puzzle games with Flutter, custom GPU shaders, and transparent privacy practices — zero accounts required and zero unnecessary permissions.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#apps">
+            Explore Apps &amp; Games
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"></path>
+            </svg>
+          </a>
+          <a class="btn btn--secondary" href="#legal">
+            Privacy &amp; Terms Hub
+          </a>
+          <a class="btn btn--ghost" href="#contact">
+            Join Closed Testing
+          </a>
+        </div>
+
+        <div class="hero-stats" aria-label="Highlights">
+          <span class="stat-chip"><strong>2</strong> Android Titles</span>
+          <span class="stat-chip"><strong>Offline-First</strong> Core Features</span>
+          <span class="stat-chip"><strong>No Accounts</strong> Required</span>
+          <span class="stat-chip"><strong>One-Time</strong> Pro / No-Ads Unlocks</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apps & Games Showcase -->
+    <section class="section" id="apps">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Portfolio</span>
+            <h2 class="section-title">Apps &amp; Games</h2>
+            <p class="section-desc">Each release has its own dedicated showcase, screenshots, pricing details, Privacy Policy, and Terms of Service.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (2)</button>
+            <button type="button" class="filter-btn" data-filter="app" aria-pressed="false">Apps (1)</button>
+            <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">Games (1)</button>
+          </div>
+        </div>
+
+        <div class="apps-grid">
+          <!-- Veil -->
+          <article class="app-card app-card--veil" data-category="app">
+            <a class="app-card-media" href="./veil/" aria-label="Explore Veil">
+              <img src="./assets/apps/veil/feature.webp" alt="Veil — Private photo redaction, completely on-device" width="1024" height="500" loading="eager" />
+              <div class="app-card-badges">
+                <span class="media-badge">Photo Privacy App</span>
+                <span class="media-badge" data-app-status="veil">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span data-status-text>Coming Soon · Android</span>
+                </span>
+              </div>
+            </a>
+
+            <div class="app-card-body">
+              <div class="app-card-head">
+                <img class="app-icon" src="./assets/apps/veil/icon.webp" alt="Veil app icon" width="60" height="60" />
+                <div>
+                  <h3 class="app-card-title">Veil</h3>
+                  <p class="app-card-tagline">On-Device Photo &amp; Screenshot Redactor</p>
+                </div>
+              </div>
+
+              <p class="app-card-desc">
+                Auto-detect and blur faces or sensitive text in chats and receipts with 5 crisp GPU shaders, non-destructive layers, and verified GPS/EXIF metadata stripping — 100% on your phone, even in Airplane Mode.
+              </p>
+
+              <ul class="tag-list" aria-label="Veil key features">
+                <li>100% On-Device AI</li>
+                <li>5 GPU Shaders</li>
+                <li>EXIF &amp; GPS Stripped</li>
+                <li>Zero Gallery Permissions</li>
+                <li>EN · FR · ES · AR</li>
+              </ul>
+
+              <div class="app-card-actions">
+                <a class="btn btn--primary" href="./veil/">
+                  Explore Veil
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7"></path>
+                  </svg>
+                </a>
+                <a class="btn btn--secondary" data-store-cta="veil" href="mailto:fethi.dechaicha@gmail.com?subject=Closed%20Testing%20Request%20%E2%80%94%20Veil%20for%20Android">
+                  <span data-cta-text>Join Closed Testing</span>
+                </a>
+              </div>
+
+              <div class="app-card-legal">
+                <div class="legal-inline-links">
+                  <a href="./veil/privacy-policy.html">Privacy Policy</a>
+                  <a href="./veil/terms.html">Terms of Service</a>
+                </div>
+                <span class="pkg-id">com.veilprivacy.veil_app</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Oh My Blocks! -->
+          <article class="app-card app-card--omb" data-category="game">
+            <a class="app-card-media" href="./oh-my-blocks/" aria-label="Explore Oh My Blocks!">
+              <img src="./assets/apps/oh-my-blocks/feature.webp" alt="Oh My Blocks! — Drop, Match, Combo 8x8 puzzle game" width="1024" height="500" loading="eager" />
+              <div class="app-card-badges">
+                <span class="media-badge">Puzzle Game</span>
+                <span class="media-badge" data-app-status="oh-my-blocks">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span data-status-text>Coming Soon · Android</span>
+                </span>
+              </div>
+            </a>
+
+            <div class="app-card-body">
+              <div class="app-card-head">
+                <img class="app-icon" src="./assets/apps/oh-my-blocks/icon.webp" alt="Oh My Blocks! app icon" width="60" height="60" />
+                <div>
+                  <h3 class="app-card-title">Oh My Blocks!</h3>
+                  <p class="app-card-tagline">Strategic 8×8 Block-Placement Puzzle</p>
+                </div>
+              </div>
+
+              <p class="app-card-desc">
+                Fast, tactile 8×8 block strategy with simultaneous row &amp; column Cross Clears, streak combo multipliers, smart lookahead hints, undo tokens, 5 handcrafted visual themes, and offline Top 10 records.
+              </p>
+
+              <ul class="tag-list" aria-label="Oh My Blocks! key features">
+                <li>Classic Endless 8×8</li>
+                <li>Combo &amp; Cross Clears</li>
+                <li>Smart Hints &amp; Undo</li>
+                <li>5 Visual Themes</li>
+                <li>Offline Records</li>
+              </ul>
+
+              <div class="app-card-actions">
+                <a class="btn btn--primary" href="./oh-my-blocks/">
+                  Explore Oh My Blocks!
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7"></path>
+                  </svg>
+                </a>
+                <a class="btn btn--secondary" data-store-cta="oh-my-blocks" href="mailto:fethi.dechaicha@gmail.com?subject=Closed%20Testing%20Request%20%E2%80%94%20Oh%20My%20Blocks!">
+                  <span data-cta-text>Join Closed Testing</span>
+                </a>
+              </div>
+
+              <div class="app-card-legal">
+                <div class="legal-inline-links">
+                  <a href="./oh-my-blocks/privacy-policy.html">Privacy Policy</a>
+                  <a href="./oh-my-blocks/terms.html">Terms of Service</a>
+                </div>
+                <span class="pkg-id">io.github.tchi91bis.block_out</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Legal & App Policies Hub -->
+    <section class="section" id="legal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Transparency &amp; Compliance</span>
+            <h2 class="section-title">App Legal Pages &amp; Publisher Files</h2>
+            <p class="section-desc">Direct, permanent HTTPS URLs for Google Play Console, in-app legal links, and AdMob verification.</p>
+          </div>
+        </div>
+
+        <div class="legal-hub">
+          <div class="legal-row">
+            <div class="legal-row-app">
+              <img src="./assets/apps/veil/icon.webp" alt="" width="38" height="38" />
+              <div>
+                <h3 class="legal-row-title">Veil</h3>
+                <p class="legal-row-sub">com.veilprivacy.veil_app</p>
+              </div>
+            </div>
+            <div class="legal-row-links">
+              <a class="btn btn--secondary btn--sm" href="./veil/">App Page</a>
+              <a class="btn btn--secondary btn--sm" href="./veil/privacy-policy.html">Privacy Policy</a>
+              <a class="btn btn--secondary btn--sm" href="./veil/terms.html">Terms of Service</a>
+            </div>
+            <div class="legal-row-meta">Updated Nov 30, 2026</div>
+          </div>
+
+          <div class="legal-row">
+            <div class="legal-row-app">
+              <img src="./assets/apps/oh-my-blocks/icon.webp" alt="" width="38" height="38" />
+              <div>
+                <h3 class="legal-row-title">Oh My Blocks!</h3>
+                <p class="legal-row-sub">io.github.tchi91bis.block_out</p>
+              </div>
+            </div>
+            <div class="legal-row-links">
+              <a class="btn btn--secondary btn--sm" href="./oh-my-blocks/">Game Page</a>
+              <a class="btn btn--secondary btn--sm" href="./oh-my-blocks/privacy-policy.html">Privacy Policy</a>
+              <a class="btn btn--secondary btn--sm" href="./oh-my-blocks/terms.html">Terms of Service</a>
+            </div>
+            <div class="legal-row-meta">Updated Nov 30, 2026</div>
+          </div>
+
+          <div class="legal-row">
+            <div class="legal-row-app">
+              <span class="brand-logo" aria-hidden="true" style="width:38px;height:38px;font-size:0.85rem;">AD</span>
+              <div>
+                <h3 class="legal-row-title">Authorized Sellers</h3>
+                <p class="legal-row-sub">/app-ads.txt</p>
+              </div>
+            </div>
+            <div class="legal-row-links">
+              <a class="btn btn--ghost btn--sm" href="./app-ads.txt">View app-ads.txt</a>
+            </div>
+            <div class="legal-row-meta">Google AdMob Verified</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Contact -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Developer</span>
+            <h2 class="section-title">About &amp; Support</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="panel">
+            <h3>Built independently by Fethi</h3>
+            <p>
+              I build focused Android apps and games that respect your time, storage, and privacy. Whether it's a photo redactor that runs 100% locally in Airplane Mode or an 8×8 puzzle game engineered for silky 60fps tactile feel, every title prioritizes fast performance, honest one-time upgrades (no surprise subscriptions), and clear documentation.
+            </p>
+            <p>
+              More Android apps and games are on the way — check back here or follow my GitHub profile for updates, or reach out to join Google Play Closed Testing for early access.
+            </p>
+          </div>
+
+          <div class="panel" id="contact">
+            <h3>Support &amp; Early Access</h3>
+            <p>Have feedback, a bug report, a privacy question, or want to join Closed Testing on Google Play?</p>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <div>
+                  <span class="contact-item-label">Support &amp; Privacy Email</span>
+                  <a class="contact-item-value" href="mailto:fethi.dechaicha@gmail.com">fethi.dechaicha@gmail.com</a>
+                </div>
+                <button type="button" class="btn btn--secondary btn--sm" data-copy-text="fethi.dechaicha@gmail.com">Copy</button>
+              </div>
+
+              <div class="contact-item">
+                <div>
+                  <span class="contact-item-label">GitHub Profile</span>
+                  <a class="contact-item-value" href="https://github.com/TChi91Bis" target="_blank" rel="noopener noreferrer">github.com/TChi91Bis</a>
+                </div>
+                <a class="btn btn--ghost btn--sm" href="https://github.com/TChi91Bis" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 Fethi &middot; Independent Android Apps &amp; Games</div>
+      <div class="footer-links">
+        <a href="./veil/">Veil</a>
+        <a href="./oh-my-blocks/">Oh My Blocks!</a>
+        <a href="./app-ads.txt">app-ads.txt</a>
+        <a href="https://github.com/TChi91Bis" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:fethi.dechaicha@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/apps-config.js" defer></script>
+  <script src="./assets/js/site.js" defer></script>
 </body>
 </html>
