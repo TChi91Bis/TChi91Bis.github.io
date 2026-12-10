@@ -66,7 +66,7 @@
           <h1>Oh My Blocks! &mdash; Privacy Policy</h1>
           <p class="legal-meta">
             <span>Package ID: <code>io.github.tchi91bis.block_out</code></span>
-            <span>Last updated: November 30, 2026</span>
+            <span>Last updated: December 10, 2026</span>
           </p>
           <div class="legal-tabs">
             <a class="btn btn--secondary btn--sm" href="./">&larr; Oh My Blocks! Page</a>
@@ -80,28 +80,31 @@
           </p>
 
           <h2>1. Data Stored Locally on Your Device</h2>
-          <p>Oh My Blocks! stores the following data locally on your device solely to preserve your game progress and preferences:</p>
+          <p>Oh My Blocks! stores the following data locally on your device solely to preserve your game progress and preferences (Android cloud backup and device transfer are disabled):</p>
           <ul>
-            <li>Active board state, piece tray, score, undo history, and game mode.</li>
+            <li>Active Classic and Journey board states, piece trays, scores, and Journey stage progress.</li>
             <li>Lifetime gameplay statistics, local Top 10 personal records, and unlocked achievements.</li>
-            <li>User preferences and entitlements (sound effects, haptic feedback, visual theme, tutorial completion status, and cached <strong>No Ads</strong> entitlement).</li>
+            <li>User preferences and entitlements (sound effects, haptic feedback, visual theme, tutorial completion status, and cached <strong>No Ads</strong> entitlement verified against Google Play Billing).</li>
           </ul>
           <p>
-            Oh My Blocks! does <strong>not</strong> require account creation and does <strong>not</strong> transmit your game saves or statistics to a developer-owned backend server.
+            Oh My Blocks! does <strong>not</strong> require account creation and does <strong>not</strong> transmit your game saves or personal files to a developer-owned server.
           </p>
 
-          <h2>2. Advertising, Consent &amp; "No Ads" Upgrade</h2>
+          <h2>2. Advertising, Analytics, Crash Reporting &amp; "No Ads" Upgrade</h2>
           <p>
             In the free version, Oh My Blocks! uses <strong>Google AdMob</strong> (<code>google_mobile_ads</code>) to display advertisements (banners on clearly separated non-gameplay screens, frequency-capped interstitials between completed games, and optional user-initiated rewarded ads).
           </p>
           <p>
-            Depending on your region (such as the European Economic Area, the UK, and regulated US states), Google's <strong>User Messaging Platform (UMP)</strong> may present a consent form on startup so you can choose whether to permit personalized advertising. You can update your consent preferences at any time from <strong>Settings &rarr; Ad Privacy</strong> when applicable in your region.
+            Depending on your region (such as the European Economic Area, the UK, and regulated US states), Google's <strong>User Messaging Platform (UMP)</strong> may present a consent form so you can choose whether to permit personalized advertising. You can update your consent preferences at any time from <strong>Settings &rarr; Ad Privacy</strong> when applicable in your region.
           </p>
           <p>
             When ads are requested in the free version, Google AdMob and its mediation partners may collect and process device and usage signals (such as Advertising ID, IP address, coarse location, app interactions, and crash/diagnostic metrics) in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.
           </p>
           <p>
-            If you purchase or restore the one-time <strong>No Ads</strong> in-app purchase (<code>in_app_purchase</code>, processed securely by Google Play Billing or Apple StoreKit), all banner, interstitial, and rewarded ad requests and UMP ad-SDK initialization are permanently disabled. Payment details are handled exclusively by your app store provider and are never seen or stored by the developer.
+            Oh My Blocks! also uses <strong>Firebase Analytics</strong>, <strong>Firebase Crashlytics</strong>, <strong>Firebase Remote Config</strong>, and the <strong>Google Play Install Referrer API</strong> to collect anonymized gameplay interactions, crash/error diagnostics (without user accounts or PII), safe ad-pacing parameters, and anonymous install-source attribution (<code>utm_*</code> campaign tags). Using Google Consent Mode v2, ad-storage and ad-personalization signals in Firebase Analytics stay disabled unless permitted by your UMP consent status, and are <strong>permanently disabled</strong> for <strong>No Ads</strong> owners.
+          </p>
+          <p>
+            If you purchase or restore the one-time <strong>No Ads</strong> in-app purchase (<code>in_app_purchase</code>, processed securely by Google Play Billing or Apple StoreKit), all banner, interstitial, and rewarded ad requests, UMP ad-SDK initialization, and advertising telemetry signals are permanently disabled. Payment details are handled exclusively by your app store provider and are never seen or stored by the developer.
           </p>
 
           <h2>3. Children's Privacy</h2>
