@@ -1,14 +1,16 @@
-# TChi91Bis.github.io — Portfolio & App Legal Hub
+# CraftHigh Studio — Publisher Hub & App Legal Directory (`TChi91Bis.github.io`)
 
-Official static portfolio and legal-document host for Android apps and games built by **Fethi** (`TChi91Bis`).
-Deploys directly from the `main` branch via GitHub Pages with **zero build step**.
+Official static publisher hub and legal-document host for **CraftHigh Studio**, founded by **Fethi Dechaicha** (`TChi91Bis`).
+Built under the **Carbon & Kiln Vermilion v2.0** design system and deployed directly from the `main` branch via GitHub Pages with **zero build step**.
 
 ## Live URL Directory
 
 | Purpose | URL |
 | :--- | :--- |
-| **Portfolio Homepage** | `https://tchi91bis.github.io/` |
+| **CraftHigh Studio Homepage** | `https://tchi91bis.github.io/` |
 | **AdMob `app-ads.txt`** | `https://tchi91bis.github.io/app-ads.txt` |
+| **Web App Manifest** | `https://tchi91bis.github.io/site.webmanifest` |
+| **Sitemap** | `https://tchi91bis.github.io/sitemap.xml` |
 | **Veil — App Showcase** | `https://tchi91bis.github.io/veil/` |
 | **Veil — Privacy Policy** | `https://tchi91bis.github.io/veil/privacy-policy.html` |
 | **Veil — Terms of Service** | `https://tchi91bis.github.io/veil/terms.html` |

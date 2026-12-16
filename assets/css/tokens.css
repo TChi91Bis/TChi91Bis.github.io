@@ -1,0 +1,185 @@
+/**
+ * CraftHigh Studio — Design Tokens (v2.0.0-m5)
+ * Direction: Carbon & Kiln Vermilion (100% Flat, Zero Gradients — DEC-017)
+ * Auto-generated from brand/tokens/tokens.json via scripts/build_tokens.py.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Brand Palette */
+  --ch-color-brand-carbon-ink: #141518;
+  --ch-color-brand-kiln-vermilion: #C7391B;
+  --ch-color-brand-porcelain-white: #FCFCFB;
+  --ch-color-brand-alloy-gray: #9DA1AB;
+  --ch-color-brand-light-surface: #F2F1EE;
+  --ch-color-brand-pure-white: #FFFFFF;
+  --ch-color-brand-pure-black: #000000;
+
+  /* UI Extensions */
+  --ch-color-ui-carbon-recessed: #0C0D10;
+  --ch-color-ui-anodized-gray: #202227;
+  --ch-color-ui-carbon-hover: #2A2D34;
+  --ch-color-ui-porcelain-hover: #E9E8E4;
+  --ch-color-ui-vermilion-hover: #A92D14;
+  --ch-color-ui-vermilion-dark-text: #F05A3A;
+  --ch-color-ui-vermilion-dark-text-hover: #F67B5F;
+  --ch-color-ui-vermilion-surface-light: #FCECE8;
+  --ch-color-ui-vermilion-surface-dark: #2C1815;
+  --ch-color-ui-graphite-muted: #595D68;
+  --ch-color-ui-border-light-subtle: #E3E1DC;
+  --ch-color-ui-border-light-control: #686C77;
+  --ch-color-ui-border-dark-subtle: #32353E;
+
+  /* Semantic Status & Flat Surface Tints */
+  --ch-color-semantic-success-light: #047857;
+  --ch-color-semantic-success-dark: #34D399;
+  --ch-color-semantic-success-surface-light: #E6F6F0;
+  --ch-color-semantic-success-surface-dark: #132922;
+  --ch-color-semantic-warning-light: #9A5B04;
+  --ch-color-semantic-warning-dark: #FBBF24;
+  --ch-color-semantic-warning-surface-light: #FDF3E2;
+  --ch-color-semantic-warning-surface-dark: #2B2212;
+  --ch-color-semantic-error-light: #BE123C;
+  --ch-color-semantic-error-dark: #FB7185;
+  --ch-color-semantic-error-surface-light: #FDECEF;
+  --ch-color-semantic-error-surface-dark: #2D161D;
+  --ch-color-semantic-info-light: #0369A1;
+  --ch-color-semantic-info-dark: #38BDF8;
+  --ch-color-semantic-info-surface-light: #E8F4FA;
+  --ch-color-semantic-info-surface-dark: #132431;
+
+  /* Typography */
+  --ch-font-heading: Montserrat, system-ui, sans-serif;
+  --ch-font-body: Inter, system-ui, sans-serif;
+  --ch-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ch-font-arabic: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --ch-text-xs: 0.75rem;
+  --ch-text-sm: 0.875rem;
+  --ch-text-base: 1rem;
+  --ch-text-lg: 1.125rem;
+  --ch-text-xl: 1.25rem;
+  --ch-text-2xl: 1.5rem;
+  --ch-text-3xl: 2rem;
+  --ch-text-4xl: 2.75rem;
+  --ch-text-hero: clamp(2.25rem, 4.5vw, 3.5rem);
+  --ch-weight-regular: 400;
+  --ch-weight-medium: 500;
+  --ch-weight-semibold: 600;
+  --ch-weight-bold: 700;
+  --ch-weight-extrabold: 800;
+  --ch-leading-tight: 1.12;
+  --ch-leading-snug: 1.25;
+  --ch-leading-normal: 1.55;
+  --ch-leading-relaxed: 1.7;
+  --ch-tracking-tight: -0.025em;
+  --ch-tracking-normal: 0em;
+  --ch-tracking-wide: 0.08em;
+  --ch-tracking-eyebrow: 0.14em;
+  --ch-tracking-studio: 0.48em;
+
+  /* Spacing Scale (4px rhythm) */
+  --ch-space-0: 0px;
+  --ch-space-1: 4px;
+  --ch-space-2: 8px;
+  --ch-space-3: 12px;
+  --ch-space-4: 16px;
+  --ch-space-5: 20px;
+  --ch-space-6: 24px;
+  --ch-space-8: 32px;
+  --ch-space-10: 40px;
+  --ch-space-12: 48px;
+  --ch-space-16: 64px;
+  --ch-space-20: 80px;
+  --ch-space-24: 96px;
+
+  /* Corner Radii */
+  --ch-radius-none: 0px;
+  --ch-radius-xs: 4px;
+  --ch-radius-sm: 6px;
+  --ch-radius-md: 10px;
+  --ch-radius-lg: 14px;
+  --ch-radius-xl: 20px;
+  --ch-radius-pill: 9999px;
+
+  /* Hairline Borders (100% Flat Architecture) */
+  --ch-border-hairline: 1px;
+  --ch-border-strong: 2px;
+  --ch-border-accent: 3px;
+
+  /* Layout Containers */
+  --ch-layout-container-max: 1120px;
+  --ch-layout-reading-max: 720px;
+  --ch-layout-header-height: 72px;
+
+  /* Motion & Stacking */
+  --ch-duration-fast: 120ms;
+  --ch-duration-base: 200ms;
+  --ch-duration-slow: 320ms;
+  --ch-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ch-z-base: 0;
+  --ch-z-sticky: 100;
+  --ch-z-overlay: 200;
+  --ch-z-modal: 300;
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ch-bg: #141518;
+  --ch-surface: #202227;
+  --ch-surface-recessed: #0C0D10;
+  --ch-fg: #FCFCFB;
+  --ch-fg-muted: #9DA1AB;
+  --ch-action-primary: #FCFCFB;
+  --ch-on-action-primary: #141518;
+  --ch-action-primary-hover: #E9E8E4;
+  --ch-action-brand: #C7391B;
+  --ch-on-action-brand: #FCFCFB;
+  --ch-action-brand-hover: #A92D14;
+  --ch-brand-text: #F05A3A;
+  --ch-brand-surface: #2C1815;
+  --ch-link: #F05A3A;
+  --ch-link-hover: #F67B5F;
+  --ch-border-subtle: #32353E;
+  --ch-border-control: #9DA1AB;
+  --ch-focus-ring: #F05A3A;
+  --ch-success: #34D399;
+  --ch-success-surface: #132922;
+  --ch-warning: #FBBF24;
+  --ch-warning-surface: #2B2212;
+  --ch-error: #FB7185;
+  --ch-error-surface: #2D161D;
+  --ch-info: #38BDF8;
+  --ch-info-surface: #132431;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ch-bg: #FCFCFB;
+  --ch-surface: #F2F1EE;
+  --ch-surface-elevated: #FFFFFF;
+  --ch-fg: #141518;
+  --ch-fg-muted: #595D68;
+  --ch-action-primary: #141518;
+  --ch-on-action-primary: #FCFCFB;
+  --ch-action-primary-hover: #2A2D34;
+  --ch-action-brand: #C7391B;
+  --ch-on-action-brand: #FCFCFB;
+  --ch-action-brand-hover: #A92D14;
+  --ch-brand-text: #C7391B;
+  --ch-brand-surface: #FCECE8;
+  --ch-link: #C7391B;
+  --ch-link-hover: #A92D14;
+  --ch-border-subtle: #E3E1DC;
+  --ch-border-control: #686C77;
+  --ch-focus-ring: #C7391B;
+  --ch-success: #047857;
+  --ch-success-surface: #E6F6F0;
+  --ch-warning: #9A5B04;
+  --ch-warning-surface: #FDF3E2;
+  --ch-error: #BE123C;
+  --ch-error-surface: #FDECEF;
+  --ch-info: #0369A1;
+  --ch-info-surface: #E8F4FA;
+}

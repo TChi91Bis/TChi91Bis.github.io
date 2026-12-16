@@ -8,7 +8,8 @@
  */
 window.PORTFOLIO_CONFIG = {
   developer: {
-    name: "Fethi",
+    name: "Fethi Dechaicha",
+    studio: "CraftHigh Studio",
     handle: "TChi91Bis",
     email: "fethi.dechaicha@gmail.com",
     githubUrl: "https://github.com/TChi91Bis",
