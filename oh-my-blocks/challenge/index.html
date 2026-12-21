@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#140C35" />
+  <meta name="description" content="Play this 3-move tactical block puzzle challenge in Oh My Blocks! on Android." />
+  <meta property="og:title" content="Oh My Blocks! — Tactical Challenge" />
+  <meta property="og:description" content="Can you solve this 3-move puzzle? Open the challenge code in Oh My Blocks! on Google Play." />
+  <meta property="og:type" content="website" />
+  <title>Oh My Blocks! — Challenge</title>
+  <style>
+    :root {
+      --bg-top: #1E1352;
+      --bg-mid: #140C35;
+      --bg-bot: #0C0722;
+      --card: #211552;
+      --card-inner: #160D3D;
+      --border: #49389A;
+      --gold: #FFD166;
+      --gold-dark: #D98F00;
+      --cyan: #38D9FF;
+      --cyan-dark: #0092C7;
+      --pink: #FF5CA8;
+      --green: #4ADE80;
+      --red: #FF6B7A;
+      --text: #FFFFFF;
+      --muted: #C2BCE8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(56, 217, 255, 0.22), transparent 40%),
+        radial-gradient(circle at 82% 20%, rgba(255, 92, 168, 0.20), transparent 36%),
+        radial-gradient(circle at 50% 90%, rgba(255, 209, 102, 0.14), transparent 45%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      font-size: 1.05rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #FF5CA8, #7A4BFF 52%, #38D9FF);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      padding: 6px;
+    }
+
+    .brand-mark span {
+      display: block;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .brand-mark span:nth-child(4) { background: var(--gold); }
+
+    select.lang-picker {
+      background: var(--card);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px 22px;
+      box-shadow: 0 14px 36px rgba(5, 2, 20, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 217, 255, 0.14);
+      border: 1px solid rgba(56, 217, 255, 0.45);
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.45;
+    }
+
+    .code-box {
+      background: var(--card-inner);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 14px;
+      margin-bottom: 16px;
+      direction: ltr;
+    }
+
+    .code-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .code-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .meta-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .meta-chip.gold {
+      background: rgba(255, 209, 102, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+    }
+
+    .meta-chip.silver {
+      background: rgba(203, 213, 225, 0.16);
+      color: #E2E8F0;
+      border: 1px solid rgba(203, 213, 225, 0.45);
+    }
+
+    .status-error {
+      background: rgba(255, 107, 122, 0.14);
+      border: 1px solid rgba(255, 107, 122, 0.5);
+      color: #FFC6CD;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: none;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .btn:active { transform: translateY(2px); }
+
+    .btn-primary {
+      color: #1A1038;
+      background: linear-gradient(180deg, #FFE18A, var(--gold));
+      box-shadow: 0 4px 0 var(--gold-dark);
+      margin-bottom: 12px;
+    }
+
+    .btn-secondary {
+      color: #082436;
+      background: linear-gradient(180deg, #74E9FF, var(--cyan));
+      box-shadow: 0 4px 0 var(--cyan-dark);
+      margin-bottom: 12px;
+    }
+
+    .btn-copy {
+      width: auto;
+      margin: 0 auto;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: none;
+      border-radius: 12px;
+    }
+
+    .btn-copy.copied {
+      background: rgba(74, 222, 128, 0.22);
+      border-color: rgba(74, 222, 128, 0.6);
+      color: #DCFCE7;
+    }
+
+    .hint {
+      margin: 8px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      opacity: 0.85;
+    }
+
+    .footer a { color: var(--cyan); text-decoration: none; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <span>Oh My Blocks!</span>
+      </div>
+      <select id="langPicker" class="lang-picker" aria-label="Language">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="pt">Português</option>
+        <option value="de">Deutsch</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
+
+    <section class="card">
+      <div class="pill" id="pillLabel">3-Move Tactical Challenge</div>
+      <h1 id="heading">Beat this puzzle!</h1>
+      <p class="subtitle" id="subtitle">Open this challenge directly in Oh My Blocks! or grab the free game on Google Play.</p>
+
+      <div id="errorBox" class="status-error hidden" role="alert"></div>
+
+      <div id="codeBox" class="code-box hidden">
+        <div class="code-label" id="codeLabel">Challenge Code</div>
+        <div class="code-value" id="codeValue">OMB-0000-0000</div>
+        <button type="button" id="copyBtn" class="btn btn-copy">Copy Code</button>
+        <div class="meta-row" id="metaRow"></div>
+      </div>
+
+      <a id="openAppBtn" class="btn btn-primary hidden" href="#">Open in App</a>
+      <a id="playStoreBtn" class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=io.github.tchi91bis.block_out" rel="noopener">Get on Google Play</a>
+
+      <p class="hint" id="installHint">Already installed and the button didn’t launch? Copy the code and paste it under Daily → Friend Code.</p>
+    </section>
+
+    <div class="footer" id="footerNote">
+      Oh My Blocks! for Android • Free, no timers • <a href="https://play.google.com/store/apps/details?id=io.github.tchi91bis.block_out" rel="noopener">Google Play</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+      var CURRENT_VERSION = 1;
+      var CORE_NAMESPACE = 0;
+      var MAX_PUZZLE_NUMBER = 4095;
+      var PLAY_BASE = "https://play.google.com/store/apps/details?id=io.github.tchi91bis.block_out";
+
+      var BENCHMARKS = {
+        0: { medal: "none", moves: 0 },
+        1: { medal: "silver", moves: 1 },
+        2: { medal: "silver", moves: 2 },
+        3: { medal: "silver", moves: 3 },
+        4: { medal: "gold", moves: 1 },
+        5: { medal: "gold", moves: 2 },
+        6: { medal: "gold", moves: 3 }
+      };
+
+      var I18N = {
+        en: {
+          dir: "ltr",
+          title: "Oh My Blocks! — Challenge",
+          pill: "3-Move Tactical Challenge",
+          headingValid: "Can you beat this puzzle?",
+          headingMissing: "Ready for a tactical challenge?",
+          subtitleValid: "Open this 3-move board directly in Oh My Blocks! or install the free game on Google Play.",
+          subtitleMissing: "No challenge code was attached to this link. Grab Oh My Blocks! on Google Play to play Daily & Friend Challenges.",
+          codeLabel: "Challenge Code",
+          copy: "Copy Code",
+          copied: "Copied!",
+          openApp: "Open in App",
+          getPlay: "Get on Google Play",
+          hint: "Already installed and the button didn’t launch? Copy the code and paste it inside Daily → Friend Code.",
+          puzzleChip: "Puzzle #{n}",
+          goldBench: "Target: Gold ({m} moves)",
+          silverBench: "Target: Silver ({m} moves)",
+          noBench: "Open Challenge",
+          errors: {
+            invalidFormat: "That code format looks invalid. Double-check all 8 characters.",
+            invalidChecksum: "This challenge code has a typo (checksum mismatch).",
+            unsupportedVersion: "This code uses a newer version. Please update Oh My Blocks!",
+            unsupportedNamespace: "This code belongs to a catalog not yet supported.",
+            unknownPuzzle: "Puzzle not found in this code.",
+            unsupportedBenchmark: "This challenge uses a newer benchmark format. Please update the app!"
+          }
+        },
+        es: {
+          dir: "ltr",
+          title: "Oh My Blocks! — Desafío",
+          pill: "Desafío Táctico de 3 Movimientos",
+          headingValid: "¿Puedes superar este puzle?",
+          headingMissing: "¿Listo para un desafío táctico?",
+          subtitleValid: "Abre este tablero de 3 movimientos en Oh My Blocks! o descárgalo gratis en Google Play.",
+          subtitleMissing: "Este enlace no incluye un código de desafío. Consigue Oh My Blocks! en Google Play para jugar retos diarios y con amigos.",
+          codeLabel: "Código de Desafío",
+          copy: "Copiar Código",
+          copied: "¡Copiado!",
+          openApp: "Abrir en la App",
+          getPlay: "Disponible en Google Play",
+          hint: "¿Ya la tienes y el botón no se abrió? Copia el código y pégalo en Diario → Código de Amigo.",
+          puzzleChip: "Puzle #{n}",
+          goldBench: "Meta: Oro ({m} mov.)",
+          silverBench: "Meta: Plata ({m} mov.)",
+          noBench: "Desafío Abierto",
+          errors: {
+            invalidFormat: "El formato del código no es válido. Revisa los 8 caracteres.",
+            invalidChecksum: "Este código tiene un error tipográfico (suma de control incorrecta).",
+            unsupportedVersion: "Este código requiere una versión más reciente. ¡Actualiza Oh My Blocks!",
+            unsupportedNamespace: "Este código pertenece a un catálogo no compatible aún.",
+            unknownPuzzle: "No se encontró el puzle en este código.",
+            unsupportedBenchmark: "Este desafío usa un formato de marca más reciente. ¡Actualiza la app!"
+          }
+        },
+        pt: {
+          dir: "ltr",
+          title: "Oh My Blocks! — Desafio",
+          pill: "Desafio Tático de 3 Jogadas",
+          headingValid: "Você consegue vencer este desafio?",
+          headingMissing: "Pronto para um desafio tático?",
+          subtitleValid: "Abra este tabuleiro de 3 jogadas no Oh My Blocks! ou baixe grátis no Google Play.",
+          subtitleMissing: "Nenhum código de desafio foi encontrado neste link. Baixe Oh My Blocks! no Google Play.",
+          codeLabel: "Código do Desafio",
+          copy: "Copiar Código",
+          copied: "Copiado!",
+          openApp: "Abrir no App",
+          getPlay: "Baixar no Google Play",
+          hint: "Já instalou e o botão não abriu? Copie o código e cole em Diário → Código de Amigo.",
+          puzzleChip: "Desafio #{n}",
+          goldBench: "Meta: Ouro ({m} jog.)",
+          silverBench: "Meta: Prata ({m} jog.)",
+          noBench: "Desafio Aberto",
+          errors: {
+            invalidFormat: "Formato de código inválido. Confira os 8 caracteres.",
+            invalidChecksum: "Este código tem um erro de digitação (verificação falhou).",
+            unsupportedVersion: "Este código é de uma versão mais nova. Atualize o Oh My Blocks!",
+            unsupportedNamespace: "Este código pertence a um catálogo ainda não suportado.",
+            unknownPuzzle: "Quebra-cabeça não encontrado neste código.",
+            unsupportedBenchmark: "Formato de meta mais recente. Atualize o app!"
+          }
+        },
+        de: {
+          dir: "ltr",
+          title: "Oh My Blocks! — Herausforderung",
+          pill: "3-Züge-Taktik-Challenge",
+          headingValid: "Schaffst du dieses Puzzle?",
+          headingMissing: "Bereit für eine Taktik-Challenge?",
+          subtitleValid: "Öffne dieses 3-Züge-Puzzle direkt in Oh My Blocks! oder lade das Spiel kostenlos bei Google Play.",
+          subtitleMissing: "Dieser Link enthält keinen Challenge-Code. Hol dir Oh My Blocks! kostenlos bei Google Play.",
+          codeLabel: "Challenge-Code",
+          copy: "Code kopieren",
+          copied: "Kopiert!",
+          openApp: "In der App öffnen",
+          getPlay: "Bei Google Play holen",
+          hint: "Schon installiert und der Button öffnet nicht? Code kopieren und unter Täglich → Freundes-Code einfügen.",
+          puzzleChip: "Puzzle #{n}",
+          goldBench: "Ziel: Gold ({m} Züge)",
+          silverBench: "Ziel: Silber ({m} Züge)",
+          noBench: "Offene Challenge",
+          errors: {
+            invalidFormat: "Ungültiges Code-Format. Bitte alle 8 Zeichen prüfen.",
+            invalidChecksum: "Tippfehler im Challenge-Code (Prüfsumme stimmt nicht).",
+            unsupportedVersion: "Dieser Code nutzt eine neuere Version. Bitte Oh My Blocks! aktualisieren!",
+            unsupportedNamespace: "Dieser Code gehört zu einem noch nicht unterstützten Katalog.",
+            unknownPuzzle: "Puzzle in diesem Code nicht gefunden.",
+            unsupportedBenchmark: "Neueres Ziel-Format. Bitte die App aktualisieren!"
+          }
+        },
+        ja: {
+          dir: "ltr",
+          title: "Oh My Blocks! — チャレンジ",
+          pill: "3手タクティカルチャレンジ",
+          headingValid: "このパズルを解けるか？",
+          headingMissing: "タクティカルチャレンジに挑戦しよう！",
+          subtitleValid: "Oh My Blocks! でこの3手パズルを直接開くか、Google Play で無料インストールできます。",
+          subtitleMissing: "このリンクにはコードが含まれていません。Google Play で Oh My Blocks! を始めよう。",
+          codeLabel: "チャレンジコード",
+          copy: "コードをコピー",
+          copied: "コピーしました！",
+          openApp: "アプリで開く",
+          getPlay: "Google Play で入手",
+          hint: "インストール済みなのに開かない場合は、コードをコピーして「デイリー → フレンドコード」に貼り付けてください。",
+          puzzleChip: "パズル #{n}",
+          goldBench: "目標: ゴールド ({m}手)",
+          silverBench: "目標: シルバー ({m}手)",
+          noBench: "フリーチャレンジ",
+          errors: {
+            invalidFormat: "コードの形式が無効です。8文字を確認してください。",
+            invalidChecksum: "入力ミスの可能性があります（チェックサム不一致）。",
+            unsupportedVersion: "新しいバージョンのコードです。Oh My Blocks! を更新してください。",
+            unsupportedNamespace: "未対応のカタログのコードです。",
+            unknownPuzzle: "このコードのパズルが見つかりません。",
+            unsupportedBenchmark: "新しい記録形式です。アプリを更新してください。"
+          }
+        },
+        ko: {
+          dir: "ltr",
+          title: "Oh My Blocks! — 챌린지",
+          pill: "3수 전술 챌린지",
+          headingValid: "이 퍼즐을 깰 수 있나요?",
+          headingMissing: "전술 챌린지에 도전해 보세요!",
+          subtitleValid: "Oh My Blocks! 앱에서 3수 퍼즐을 바로 열거나 Google Play에서 무료로 설치하세요.",
+          subtitleMissing: "이 링크에는 챌린지 코드가 없습니다. Google Play에서 Oh My Blocks!를 플레이해 보세요.",
+          codeLabel: "챌린지 코드",
+          copy: "코드 복사",
+          copied: "복사됨!",
+          openApp: "앱에서 열기",
+          getPlay: "Google Play에서 받기",
+          hint: "이미 설치했는데 열리지 않으면 코드를 복사해 ‘데일리 → 친구 코드’에 붙여 넣어 주세요.",
+          puzzleChip: "퍼즐 #{n}",
+          goldBench: "목표: 골드 ({m}수)",
+          silverBench: "목표: 실버 ({m}수)",
+          noBench: "오픈 챌린지",
+          errors: {
+            invalidFormat: "코드 형식이 올바르지 않습니다. 8자리를 확인해 주세요.",
+            invalidChecksum: "코드에 오타가 있습니다(체크섬 불일치).",
+            unsupportedVersion: "더 새로운 버전의 코드입니다. Oh My Blocks!를 업데이트해 주세요.",
+            unsupportedNamespace: "아직 지원되지 않는 카탈로그 코드입니다.",
+            unknownPuzzle: "코드의 퍼즐을 찾을 수 없습니다.",
+            unsupportedBenchmark: "더 새로운 기록 형식입니다. 앱을 업데이트해 주세요."
+          }
+        },
+        ar: {
+          dir: "rtl",
+          title: "Oh My Blocks! — تحدٍ",
+          pill: "تحدٍ تكتيكي من 3 حركات",
+          headingValid: "هل تستطيع الفوز بهذا اللغز؟",
+          headingMissing: "مستعد لتحدٍ تكتيكي؟",
+          subtitleValid: "افتح هذا اللغز مباشرة داخل Oh My Blocks! أو حمّل اللعبة مجاناً من Google Play.",
+          subtitleMissing: "لا يتضمن هذا الرابط رمز تحدٍ. حمّل Oh My Blocks! من Google Play للعب التحديات اليومية وتحديات الأصدقاء.",
+          codeLabel: "رمز التحدي",
+          copy: "نسخ الرمز",
+          copied: "تم النسخ!",
+          openApp: "افتح في التطبيق",
+          getPlay: "حمّل من Google Play",
+          hint: "التطبيق مثبّت ولم يُفتح؟ انسخ الرمز والصقه داخل اليومي ← رمز صديق.",
+          puzzleChip: "لغز #{n}",
+          goldBench: "الهدف: ذهبية ({m} حركات)",
+          silverBench: "الهدف: فضية ({m} حركات)",
+          noBench: "تحدٍ مفتوح",
+          errors: {
+            invalidFormat: "صيغة الرمز غير صالحة. تحقّق من الأحرف الثمانية.",
+            invalidChecksum: "يوجد خطأ مطبعي في رمز التحدي (عدم تطابق التحقق).",
+            unsupportedVersion: "هذا الرمز لإصدار أحدث. يرجى تحديث Oh My Blocks!",
+            unsupportedNamespace: "ينتمي هذا الرمز إلى مجموعة غير مدعومة بعد.",
+            unknownPuzzle: "تعذّر العثور على اللغز في هذا الرمز.",
+            unsupportedBenchmark: "صيغة هدف أحدث. يرجى تحديث التطبيق!"
+          }
+        }
+      };
+
+      function crc16Ccitt24(upper24) {
+        var b0 = (upper24 >>> 16) & 0xFF;
+        var b1 = (upper24 >>> 8) & 0xFF;
+        var b2 = upper24 & 0xFF;
+        var crc = 0xFFFF;
+        var bytes = [b0, b1, b2];
+        for (var j = 0; j < bytes.length; j++) {
+          crc ^= bytes[j] << 8;
+          for (var i = 0; i < 8; i++) {
+            if ((crc & 0x8000) !== 0) {
+              crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+            } else {
+              crc = (crc << 1) & 0xFFFF;
+            }
+          }
+        }
+        return crc & 0xFFFF;
+      }
+
+      function normalizeRawInput(input) {
+        if (!input) return null;
+        var trimmed = String(input).trim();
+        if (!trimmed) return null;
+        if (trimmed.indexOf("://") !== -1 || trimmed.indexOf("?c=") !== -1) {
+          try {
+            var u = new URL(trimmed, "https://tchi91bis.github.io");
+            var q = u.searchParams.get("c");
+            if (q && q.trim()) trimmed = q.trim();
+          } catch (_) {
+            // Keep trimmed as-is
+          }
+        }
+        var cleaned = trimmed.toUpperCase().replace(/[\s\-_]/g, "");
+        if (cleaned.indexOf("OMB") === 0) {
+          cleaned = cleaned.slice(3);
+        }
+        if (cleaned.length !== 8) return null;
+        var out = "";
+        for (var i = 0; i < cleaned.length; i++) {
+          var ch = cleaned.charAt(i);
+          if (ch === "O") ch = "0";
+          else if (ch === "I" || ch === "L") ch = "1";
+          if (ALPHABET.indexOf(ch) === -1) return null;
+          out += ch;
+        }
+        return out;
+      }
+
+      // Safe 40-bit arithmetic using IEEE-754 Number (2^40 < 2^53): avoids 32-bit JS shift truncation.
+      function decodeChallengeCode(rawInput) {
+        var norm = normalizeRawInput(rawInput);
+        if (!norm) return { ok: false, error: "invalidFormat" };
+        var value40 = 0;
+        for (var i = 0; i < norm.length; i++) {
+          var idx = ALPHABET.indexOf(norm.charAt(i));
+          if (idx < 0) return { ok: false, error: "invalidFormat" };
+          value40 = value40 * 32 + idx;
+        }
+        var upper24 = Math.floor(value40 / 65536);
+        var actualCrc = value40 % 65536;
+        var expectedCrc = crc16Ccitt24(upper24);
+        if (actualCrc !== expectedCrc) {
+          return { ok: false, error: "invalidChecksum" };
+        }
+        var version = (upper24 >>> 21) & 0x7;
+        if (version !== CURRENT_VERSION) {
+          return { ok: false, error: "unsupportedVersion" };
+        }
+        var namespace = (upper24 >>> 19) & 0x3;
+        if (namespace !== CORE_NAMESPACE) {
+          return { ok: false, error: "unsupportedNamespace" };
+        }
+        var puzzleNumber = (upper24 >>> 7) & 0xFFF;
+        if (puzzleNumber < 1 || puzzleNumber > MAX_PUZZLE_NUMBER) {
+          return { ok: false, error: "unknownPuzzle" };
+        }
+        var symmetry = (upper24 >>> 4) & 0x7;
+        var benchmarkWire = upper24 & 0xF;
+        var benchmark = BENCHMARKS[benchmarkWire];
+        if (!benchmark) {
+          return { ok: false, error: "unsupportedBenchmark" };
+        }
+        var canonical = "OMB-" + norm.slice(0, 4) + "-" + norm.slice(4, 8);
+        return {
+          ok: true,
+          code: canonical,
+          formatVersion: version,
+          catalogNamespace: namespace,
+          puzzleNumber: puzzleNumber,
+          puzzleId: "daily_" + String(puzzleNumber).padStart(3, "0"),
+          symmetry: symmetry,
+          benchmarkWire: benchmarkWire,
+          benchmark: benchmark
+        };
+      }
+
+      function detectLang() {
+        var params = new URLSearchParams(window.location.search);
+        var explicit = (params.get("lang") || "").toLowerCase().slice(0, 2);
+        if (I18N[explicit]) return explicit;
+        var nav = (navigator.language || "en").toLowerCase().slice(0, 2);
+        return I18N[nav] ? nav : "en";
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var rawCode = params.get("c") || "";
+      var decoded = rawCode ? decodeChallengeCode(rawCode) : null;
+      var currentLang = detectLang();
+
+      var langPicker = document.getElementById("langPicker");
+      var pillLabel = document.getElementById("pillLabel");
+      var heading = document.getElementById("heading");
+      var subtitle = document.getElementById("subtitle");
+      var errorBox = document.getElementById("errorBox");
+      var codeBox = document.getElementById("codeBox");
+      var codeLabel = document.getElementById("codeLabel");
+      var codeValue = document.getElementById("codeValue");
+      var copyBtn = document.getElementById("copyBtn");
+      var metaRow = document.getElementById("metaRow");
+      var openAppBtn = document.getElementById("openAppBtn");
+      var playStoreBtn = document.getElementById("playStoreBtn");
+      var installHint = document.getElementById("installHint");
+
+      function buildPlayStoreUrl(code) {
+        if (!code) return PLAY_BASE;
+        var ref = "utm_source=share&utm_medium=challenge&c=" + code;
+        return PLAY_BASE + "&referrer=" + encodeURIComponent(ref);
+      }
+
+      function render() {
+        var t = I18N[currentLang] || I18N.en;
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = t.dir;
+        document.title = t.title;
+        langPicker.value = currentLang;
+        pillLabel.textContent = t.pill;
+        codeLabel.textContent = t.codeLabel;
+        copyBtn.textContent = t.copy;
+        copyBtn.classList.remove("copied");
+        openAppBtn.textContent = t.openApp;
+        playStoreBtn.textContent = t.getPlay;
+        installHint.textContent = t.hint;
+
+        metaRow.innerHTML = "";
+        errorBox.classList.add("hidden");
+        codeBox.classList.add("hidden");
+        openAppBtn.classList.add("hidden");
+
+        if (!rawCode) {
+          heading.textContent = t.headingMissing;
+          subtitle.textContent = t.subtitleMissing;
+          playStoreBtn.href = PLAY_BASE;
+          return;
+        }
+
+        if (decoded && decoded.ok) {
+          heading.textContent = t.headingValid;
+          subtitle.textContent = t.subtitleValid;
+          codeValue.textContent = decoded.code;
+          codeBox.classList.remove("hidden");
+          openAppBtn.classList.remove("hidden");
+          openAppBtn.href = "ohmyblocks://challenge?c=" + encodeURIComponent(decoded.code);
+          playStoreBtn.href = buildPlayStoreUrl(decoded.code);
+
+          var puzzleChip = document.createElement("span");
+          puzzleChip.className = "meta-chip";
+          puzzleChip.textContent = t.puzzleChip.replace("{n}", String(decoded.puzzleNumber));
+          metaRow.appendChild(puzzleChip);
+
+          var benchChip = document.createElement("span");
+          if (decoded.benchmark.medal === "gold") {
+            benchChip.className = "meta-chip gold";
+            benchChip.textContent = t.goldBench.replace("{m}", String(decoded.benchmark.moves));
+          } else if (decoded.benchmark.medal === "silver") {
+            benchChip.className = "meta-chip silver";
+            benchChip.textContent = t.silverBench.replace("{m}", String(decoded.benchmark.moves));
+          } else {
+            benchChip.className = "meta-chip";
+            benchChip.textContent = t.noBench;
+          }
+          metaRow.appendChild(benchChip);
+        } else {
+          heading.textContent = t.headingMissing;
+          subtitle.textContent = t.subtitleMissing;
+          errorBox.textContent = t.errors[decoded.error] || t.errors.invalidFormat;
+          errorBox.classList.remove("hidden");
+          playStoreBtn.href = PLAY_BASE;
+        }
+      }
+
+      langPicker.addEventListener("change", function () {
+        currentLang = langPicker.value;
+        render();
+      });
+
+      copyBtn.addEventListener("click", function () {
+        if (!decoded || !decoded.ok) return;
+        var text = decoded.code;
+        var done = function () {
+          var t = I18N[currentLang] || I18N.en;
+          copyBtn.textContent = t.copied;
+          copyBtn.classList.add("copied");
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            window.prompt(I18N[currentLang].copy, text);
+          });
+        } else {
+          window.prompt(I18N[currentLang].copy, text);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.tchi91bis.block_out",
+      "sha256_cert_fingerprints": [
+        "57:C4:E1:AE:D1:08:BE:CC:88:28:D5:48:22:DD:2F:44:97:BA:46:5D:B7:B8:9B:C8:13:B9:0F:52:7E:69:1F:D9"
+      ]
+    }
+  }
+]
